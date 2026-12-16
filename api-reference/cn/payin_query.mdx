@@ -14,7 +14,7 @@ title: '查询代收订单'
 
 POST
 
-`timestamp` 使用整数，示例为毫秒；`version` 建议使用 `v3.0`。`sign` 需按[签名算法](/api-reference/cn/sign)计算。所有商户发往网关的请求都必须传 `uuid`，并将其计入签名。响应的 `uuid` 由响应头或服务端生成，不保证等于请求体中的 `uuid`。
+`timestamp` 使用整数，示例为毫秒；`version` 建议使用 `v3.0` 或 `v3.1`。`sign` 需按[签名算法](/api-reference/cn/sign)计算。所有商户发往网关的请求都必须传 `uuid`，并将其计入签名。响应的 `uuid` 由响应头或服务端生成，不保证等于请求体中的 `uuid`。
 
 ## 请求参数
 
@@ -23,7 +23,7 @@ POST
 | `mch_id` | 是 | string | 商户号 |
 | `mch_order_no` | 是 | string | 商户订单号 |
 | `timestamp` | 是 | integer | 时间戳 |
-| `version` | 是 | string | 建议 v3.0 |
+| `version` | 是 | string | 建议 `v3.0` 或 `v3.1` |
 | `uuid` | 是 | string | 请求标识 |
 | `sign` | 是 | string | 签名 |
 

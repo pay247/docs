@@ -14,7 +14,7 @@ title: 'Create payin'
 
 POST
 
-`timestamp` must be an integer; examples use milliseconds. Use `v3.0` for `version`. Calculate `sign` as described in [Signature](/api-reference/en/sign). All merchant requests to the gateway must include `uuid` and include it in the signature. The response `uuid` comes from the request header or the server and need not match the request body.
+`timestamp` must be an integer; examples use milliseconds. Use `v3.0` or `v3.1` for `version` (use `v3.1` for INR payin when you need `upi_id` on the callback; see [Payin notification](/api-reference/en/payin_notify)). Calculate `sign` as described in [Signature](/api-reference/en/sign). All merchant requests to the gateway must include `uuid` and include it in the signature. The response `uuid` comes from the request header or the server and need not match the request body.
 
 ## Request fields
 
@@ -45,7 +45,7 @@ POST
 | `channel_code` | No | string | Channel code; use only when arranged with the integration team |
 | `channel_account_id` | No | integer | Channel account ID; use only when arranged with the integration team |
 | `timestamp` | Yes | integer | Request timestamp |
-| `version` | Yes | string | Use v3.0 |
+| `version` | Yes | string | Use `v3.0` or `v3.1` (`v3.1` required for callback `upi_id`) |
 | `uuid` | Yes | string | Request ID; included in signature |
 | `sign` | Yes | string | Signature |
 

@@ -14,7 +14,7 @@ title: '创建代收订单'
 
 POST
 
-`timestamp` 使用整数，示例为毫秒；`version` 建议使用 `v3.0`。`sign` 需按[签名算法](/api-reference/cn/sign)计算。所有商户发往网关的请求都必须传 `uuid`，并将其计入签名。响应的 `uuid` 由响应头或服务端生成，不保证等于请求体中的 `uuid`。
+`timestamp` 使用整数，示例为毫秒；`version` 建议使用 `v3.0` 或 `v3.1`（INR 代收若需回调返回 `upi_id`，请使用 `v3.1`，见[代收订单回调](/api-reference/cn/payin_notify)）。`sign` 需按[签名算法](/api-reference/cn/sign)计算。所有商户发往网关的请求都必须传 `uuid`，并将其计入签名。响应的 `uuid` 由响应头或服务端生成，不保证等于请求体中的 `uuid`。
 
 ## 请求参数
 
@@ -45,7 +45,7 @@ POST
 | `channel_code` | 否 | string | 指定通道编码，仅与对接人员确认后使用 |
 | `channel_account_id` | 否 | integer | 指定通道账户 ID，仅与对接人员确认后使用 |
 | `timestamp` | 是 | integer | 请求时间戳 |
-| `version` | 是 | string | 建议 v3.0 |
+| `version` | 是 | string | 建议 `v3.0` 或 `v3.1`（需回调 `upi_id` 时用 `v3.1`） |
 | `uuid` | 是 | string | 请求标识，参与签名 |
 | `sign` | 是 | string | 签名 |
 

@@ -20,8 +20,9 @@ title: '代收订单回调'
 | `created_at` | 始终 | integer | 创建时间，毫秒时间戳 |
 | `payer_name` | 条件性 | string | 有付款人姓名时才返回 |
 | `paid_at` | 条件性 | integer | 有支付时间时才返回 |
-| `actual_amount` | 条件性 | string | 商户允许多付/少付或 v3.0 已支付状态时返回 |
-| `utr` | 条件性 | string | 仅非 FAIL 的 INR 订单返回，值可能为空 |
+| `actual_amount` | 条件性 | string | 商户允许多付/少付时按规则返回；**v3.0 / v3.1** 在 SUCCESS、UNDERPAID、OVERPAID 且尚未带该字段时，默认补齐为订单金额 |
+| `utr` | 条件性 | string | 仅非 FAIL 的 INR 订单返回（不限版本），值可能为空 |
+| `upi_id` | 条件性 | string | 仅 **`version = v3.1`** 且 `currency = INR` 时返回（含 FAIL 等全部状态）；取下单收款 UPI（`pay_params.payee_account_no`），缺失/空则为 `""`；参与签名，回调不整包返回 `pay_params` |
 | `sign` | 始终 | string | 回调签名 |
 
 ```json
@@ -40,9 +41,12 @@ title: '代收订单回调'
   "payer_name": "Jon",
   "actual_amount": "99.11",
   "utr": "123456789012",
+  "upi_id": "shop@upi",
   "sign": "<computed signature>"
 }
 ```
+
+上例为 INR + v3.1 成功回调：含 `upi_id`。v3.0 及更早、或非 INR 订单不会出现 `upi_id` 字段。
 
 ### 退款状态
 

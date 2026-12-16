@@ -20,8 +20,9 @@ The gateway sends `POST` JSON to the `notify_url` supplied at creation. Verify `
 | `created_at` | Always | integer | Created time, milliseconds |
 | `payer_name` | Conditional | string | Only returned when the payer's name exists. |
 | `paid_at` | Conditional | integer | Only when a paid time exists |
-| `actual_amount` | Conditional | string | For allowed under/overpayment or paid v3.0 orders |
-| `utr` | Conditional | string | Only for non-FAIL INR orders; may be empty |
+| `actual_amount` | Conditional | string | Returned under under/overpayment rules when enabled; for **v3.0 / v3.1**, if still missing on SUCCESS, UNDERPAID, or OVERPAID, defaults to the order amount |
+| `utr` | Conditional | string | Only for non-FAIL INR orders (any API version); may be empty |
+| `upi_id` | Conditional | string | Only when **`version = v3.1`** and `currency = INR` (all statuses, including FAIL). Payee UPI from `pay_params.payee_account_no`; missing/empty becomes `""`. Included in `sign`; the callback never returns the full `pay_params` object |
 | `sign` | Always | string | Callback signature |
 
 ```json
@@ -40,9 +41,12 @@ The gateway sends `POST` JSON to the `notify_url` supplied at creation. Verify `
   "payer_name": "Jon",
   "actual_amount": "99.11",
   "utr": "123456789012",
+  "upi_id": "shop@upi",
   "sign": "<computed signature>"
 }
 ```
+
+The example above is an INR + v3.1 success notification and includes `upi_id`. Orders on v3.0 or earlier, or non-INR currencies, omit the `upi_id` field.
 
 ### Refund status
 

@@ -3,6 +3,14 @@ title: 'API documentation changelog'
 description: 'Changes to the public API documentation and integration notes.'
 ---
 
+## 2026-12-16
+
+### Payin notification: v3.1 `upi_id` and `actual_amount` compatibility
+
+- [Payin notification](/api-reference/en/payin_notify): return `upi_id` only when `version = v3.1` and `currency = INR` (payee UPI; empty string when missing; included in `sign`; full `pay_params` is never exposed).
+- Clarify that default `actual_amount` fill applies to **v3.0 and v3.1**, not v3.0 alone.
+- [Create payin](/api-reference/en/payin_create) and [Common](/api-reference/en/common): document optional `v3.1` and when to use it.
+
 ## 2026-11-12
 
 ### Document payin refund status
